@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Virtual environment lock files (keep pyproject.toml, ignore lock for portability)
+# uv.lock is useful to commit for reproducibility — keeping it
+
+# Environment / secrets
+.env
+*.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter notebooks checkpoints (if any)
+.ipynb_checkpoints/
+
+# Databricks
+__pycache__/
+
+# Data files (large generated CSVs)
+# kafka_producer/data/*.csv is committed intentionally as sample data
+
+# Notes / credentials (keep path.txt for learning log, exclude cred.txt)
+Notes/cred.txt
+postgres\ sql/cred.txt
