@@ -1,0 +1,153 @@
+setup confulent 
+    topic and Kafka cluster 
+    save those creadetials
+
+run producer_normal.py script to generate and push to kafka  cluster
+
+
+databricks
+    create catlog 
+    connect kafka
+    receive batch data and store it in table as batch 
+    now create straming pipeline 
+    create voulme and mount 
+    run staeaming and store data in table with volume mounted 
+    check the data if it match with producer data or not
+    these are transaction data 
+    expmple format
+    {
+  "transaction_id": "TXN181027",
+  "customer_id": "CUST000829",
+  "card_number": "5584826691362482",
+  "merchant_id": "MER0002",
+  "merchant_name": "Tasty Table 2",
+  "merchant_category": "Restaurant",
+  "amount": 71798.18,
+  "currency": "INR",
+  "transaction_type": "PURCHASE",
+  "payment_channel": "INTERNET_BANKING",
+  "device_id": "DEV0829",
+  "city": "Hyderabad",
+  "country": "India",
+  "transaction_timestamp": "2026-08-28T10:06:29Z",
+  "is_international": false,
+  "status": "APPROVED"
+}
+    01_kafka_streaming_test.ipynb
+
+secret scope 
+    tested the secret scope with 01_kafka_streaming_test.ipynb
+    now the secret scope is working
+    02_Setup_Secret_Scope.ipynb
+
+    now we proceed with creating Spark Declarative pipeline
+    create bronze schema under that 
+        Transaction.py ingest data from kafka and store it in catlog bronze schema as bronze.transactions
+
+    implemneted silver layer and tested how steaming pipeline works 
+    silver layer is all about 
+        - Open the package
+        - verify everything
+        - throw away bad records
+        - organize the data
+        Silver_transaction.py
+
+    so streaming is also checked 
+        i have also checked the pipline by running and parellely 
+            - kafka streaming pipeline
+            - batch pipeline for checking the data
+    and both are working as expected 
+
+    next i have set up neon cloud postgress db setup 
+    updated the all customer tables 
+    customer table exmaple 
+    INSERT INTO customers (
+    customer_id,
+    first_name,
+    last_name,
+    gender,
+    age,
+    city,
+    state,
+    country,
+    annual_income,
+    customer_segment,
+    account_open_date,
+    risk_score,
+    preferred_spending_min,
+    preferred_spending_max,
+    preferred_city,
+    preferred_country,
+    trusted_device_id,
+    card_number,
+    card_type,
+    email,
+    transaction_limit,
+    update_timestamp
+)
+VALUES
+(
+    'CUST001001',
+    'Rahul',
+    'Sharma',
+    'Male',
+    31,
+    'Gurugram',
+    'Haryana',
+    'India',
+    1450000.00,
+    'Gold',
+    '2026-07-02',
+    12,
+    5000.00,
+    25000.00,
+    'Delhi',
+    'India',
+    'DEV-1001',
+    '4532123412345678',
+    'Visa',
+    'databeli14@gmail.com',
+    100000,
+    CURRENT_TIMESTAMP
+),
+    then i have created the ingesion pipline to bronze schema 
+    even i have tested the ingesion pipeline by adding updating and insering the postgress
+    and it worked as expected  
+    
+    now we will moving the customer table from bronze to silver 
+
+
+    now the customer table is moved from bronze to silver 
+
+
+    next we will move on gold layer 
+
+    now customer and trasaction tables get connected through customer id and if 
+
+    we will move data that is transacation aller table where transactaion is greater than the actual limit value 
+
+    we run the pipeline and fraud transactaion is artifically genrated using producer_fraud_transaction.py
+
+
+   now adding watching fraud  in volume 
+
+    by using csv file contains faud watchlist records watchlist_id,watch_type,entity_id,risk_level,action,reason_code,reason_description,status,effective_from,reported_by,reported_source,country,city
+    we create vouume add and it on csv file Fraud_file_genrartion
+
+    we create schema , source where we store json and cheakpoints 
+
+    now on pipline we take those json and store it in fraud_watchlist table in bronze
+    again we move that data to silver on minor chnages with siver stage updated timestamp
+    Fraud_file_genrartion.py
+    
+    watermark , statefull vs stateless streaming processing
+
+    
+
+   
+
+
+    
+     
+
+    
