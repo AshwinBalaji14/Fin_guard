@@ -68,6 +68,10 @@ This pipeline uses **three distinct ingestion methods**, each chosen for its dat
 
 ![Kafka Producer Architecture](docs/images/02_kafka_producer_architecture.png)
 
+**Confluent Cloud — live transaction message on Kafka topic:**
+
+![Confluent Cloud Kafka Topic](docs/images/kafka_topic_screenshot.png)
+
 The `kafka_producer/` module is a self-contained Python application that generates realistic credit card transactions:
 
 **Data Generation:**
@@ -109,6 +113,14 @@ The fraud score is **stripped before publishing to Kafka** — the producer does
 ## Medallion Architecture
 
 ![Medallion Architecture](docs/images/03_medallion_architecture.png)
+
+**Lakeflow Declarative Pipeline — full DAG graph with all streaming tables:**
+
+![Lakeflow Pipeline DAG](docs/images/pipeline_dag_screenshot.png)
+
+**Lakeflow Connect — CDC ingestion pipeline from PostgreSQL:**
+
+![Lakeflow Connect CDC Pipeline](docs/images/cdc_pipeline_screenshot.png)
 
 ### Bronze Layer (Raw Landing)
 
