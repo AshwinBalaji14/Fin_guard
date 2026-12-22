@@ -33,6 +33,7 @@ __pycache__/
 # Data files (large generated CSVs)
 # kafka_producer/data/*.csv is committed intentionally as sample data
 
-# Notes / credentials (keep path.txt for learning log, exclude cred.txt)
+# Notes / credentials
 Notes/cred.txt
+Notes/path.txt
 postgres\ sql/cred.txt

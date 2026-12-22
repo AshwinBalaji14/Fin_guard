@@ -1,7 +1,0 @@
-postgresql://
-neondb_owner
-:
-npg_eFJRZgb30ENj
-@
-ep-plain-sound-aylou9uq-pooler.c-5.us-east-2.aws.neon.tech
-/neondb?sslmode=require&channel_binding=require

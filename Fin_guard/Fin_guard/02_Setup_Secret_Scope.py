@@ -53,10 +53,10 @@ else:
 
 # COMMAND ----------
 
-kafka_bootstrap_servers = 'pkc-xrnwx.asia-south2.gcp.confluent.cloud:9092'
+kafka_bootstrap_servers = '<your-confluent-bootstrap-server>:9092'
 kafka_topic = 'Credit_card_Transactaion'
-kafka_api_key = 'ZEIC4LO2A3CSPTYR'
-kafka_api_secret = 'cfltk+wR6PIpcejpBmYM+pSimK9whqEAYVBcqQklDDOAEPVchE9AoGdLOPJbgL2Q'
+kafka_api_key = '<your-api-key>'
+kafka_api_secret = '<your-api-secret>'
 
 kafka_connection_details = json.dumps({
     "bootstrap_servers": kafka_bootstrap_servers,

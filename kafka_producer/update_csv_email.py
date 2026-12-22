@@ -12,8 +12,9 @@ for path in files:
         fieldnames = reader.fieldnames + ['email']
         rows = list(reader)
 
-    for row in rows:
-        row['email'] = 'databeli14@gmail.com'
+    for idx, row in enumerate(rows):
+        cust_id = row.get('customer_id', f'user{idx}').lower()
+        row['email'] = f'{cust_id}@finguard.in'
 
     with path.open('w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)

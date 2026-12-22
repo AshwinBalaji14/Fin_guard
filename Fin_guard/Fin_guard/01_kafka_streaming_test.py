@@ -1,8 +1,4 @@
 # Databricks notebook source
-# bootstrap_servers= "pkc-xrnwx.asia-south2.gcp.confluent.cloud:9092"
-# api_key= "ZEIC4LO2A3CSPTYR"
-# api_secret= "cfltk+wR6PIpcejpBmYM+pSimK9whqEAYVBcqQklDDOAEPVchE9AoGdLOPJbgL2Q"
-# topic= "Credit_card_Transactaion"
 
 # COMMAND ----------
 
